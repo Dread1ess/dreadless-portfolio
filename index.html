@@ -275,6 +275,64 @@
   }
   .about-card p b{ color: var(--red); font-weight:600; }
 
+  /* ===== TECH STACK SECTION ===== */
+  .techstack{
+    background: var(--ink);
+    color: var(--cream);
+    padding: 70px 24px 80px;
+  }
+  .techstack .section-heading h2{ color: var(--cream); }
+  .techstack .section-heading .rule{ border-top-color: rgba(233,226,208,0.4); }
+  .techstack .section-heading .sub{ color: rgba(233,226,208,0.55); }
+
+  .stack-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .stack-panel{
+    background: #2e2b28;
+    border-top: 4px solid var(--coral);
+    padding: 30px 30px 24px;
+  }
+  .stack-panel.learning{ border-top-color: var(--teal); }
+  .stack-title{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .stack-sub{
+    font-family:'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(233,226,208,0.55);
+    margin: 4px 0 20px;
+  }
+  .stack-list{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stack-list dt{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--coral);
+  }
+  .stack-panel.learning dt{ color: var(--teal); }
+  .stack-list dd{
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #cfc7b6;
+    margin-top: 3px;
+  }
+
   /* ===== PORTFOLIO SECTION ===== */
   .portfolio{
     background: linear-gradient(180deg, var(--coral) 0%, var(--coral-deep) 100%);
@@ -365,6 +423,7 @@
   <div class="nav-wrap">
     <div class="nav-left">
       <a href="#about">About Me</a>
+      <a href="#stack">Tech Stack</a>
       <a href="#portfolio">Portfolio</a>
     </div>
     <div class="logo-badge"><span>DL</span></div>
@@ -437,6 +496,47 @@
         <h3>Security</h3>
         <div class="tag">What I Harden</div>
         <p>Firewall rules, strict SSH policy, and custom monitoring hooks are non-negotiable. Grounded in <b>OWASP and MITRE ATT&amp;CK</b>, I audit before I trust — vulnerability scanning, log analysis, and Linux hardening on every node I touch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECH STACK ===== -->
+<section class="techstack" id="stack">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2 class="display">Tech Stack &amp; Tools</h2>
+      <div class="rule"></div>
+      <div class="sub">What I know and what I'm learning</div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-panel core">
+        <h3 class="stack-title">Core Skills</h3>
+        <p class="stack-sub">Hands-on experience</p>
+        <dl class="stack-list">
+          <dt>Operating Systems</dt><dd>Debian, Ubuntu Server, Fedora Workstation</dd>
+          <dt>Virtualization &amp; Containers</dt><dd>Docker, Docker Compose</dd>
+          <dt>Automation &amp; Scripting</dt><dd>Bash, Python</dd>
+          <dt>Web &amp; Infrastructure</dt><dd>Nginx, Reverse Proxies, Cloudflare, TLS/SSL, DNS/DHCP</dd>
+          <dt>Backend Development</dt><dd>Database Design &amp; Management</dd>
+          <dt>Databases</dt><dd>PostgreSQL, MySQL</dd>
+          <dt>Security</dt><dd>OWASP, MITRE ATT&amp;CK, Security Auditing, Log Analysis, Vulnerability Scanning, Linux Hardening, Network Troubleshooting Tools (nmap, wireshark, tcpdump)</dd>
+        </dl>
+      </div>
+
+      <div class="stack-panel learning">
+        <h3 class="stack-title">Learning / Basic Level</h3>
+        <p class="stack-sub">Currently growing</p>
+        <dl class="stack-list">
+          <dt>Frontend Development</dt><dd>JS basics</dd>
+          <dt>Virtualization</dt><dd>Proxmox VE (HA, ZFS, PBS), KVM, LXC</dd>
+          <dt>Cloud</dt><dd>AWS, Azure</dd>
+          <dt>Automation</dt><dd>Ansible, CI/CD</dd>
+          <dt>Languages</dt><dd>Rust, Go</dd>
+          <dt>Storage &amp; Networking</dt><dd>ZFS Storage Pools, VLANs, Linux Bridging</dd>
+          <dt>Databases</dt><dd>Redis</dd>
+        </dl>
       </div>
     </div>
   </div>
