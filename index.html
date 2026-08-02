@@ -351,6 +351,7 @@
     flex-wrap:wrap;
   }
   .stack-badge{
+    display:inline-block;
     font-family:'Oswald', sans-serif;
     font-size: 11px;
     letter-spacing: 0.14em;
@@ -361,6 +362,7 @@
     padding: 6px 16px;
     border-radius: 2px;
   }
+  .stack-badge:hover{ filter: brightness(1.1); }
   .stack-badge.alt{ background: var(--teal); }
 
   /* ===== PORTFOLIO SECTION ===== */
@@ -540,11 +542,11 @@
       <div class="sub">What I know and what I'm learning</div>
     </div>
 
-    <p class="stack-note">Before this — started coding with <b>Java</b> (CRUD apps, JWT auth, WEB clones) at <b>Odysseus64</b>, then moved into pentesting before landing in DevOps.</p>
+    <p class="stack-note">Before this — started coding with <b>Java</b> (CRUD apps, JWT auth, WEB clones) at <a href="https://github.com/Odysseus64" target="_blank" rel="noopener"><b>Odysseus64</b></a>, then moved into pentesting before landing in DevOps.</p>
 
     <div class="stack-badges">
-      <span class="stack-badge">TryHackMe</span>
-      <span class="stack-badge alt">HackTheBox</span>
+      <a class="stack-badge" href="https://tryhackme.com/p/Dread1ess" target="_blank" rel="noopener">TryHackMe</a>
+      <a class="stack-badge alt" href="https://profile.hackthebox.com/profile/019c756a-9310-72cb-a3de-c7912019ca2a" target="_blank" rel="noopener">HackTheBox</a>
     </div>
 
     <div class="stack-grid">
