@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DreadLess — Systems &amp; DevOps Engineer</title>
+<title>DreadLess — Software &amp; Infrastructure Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -155,14 +155,14 @@
   }
   .slider-frame{
     position: relative;
-    aspect-ratio: 16/10;
+    aspect-ratio: 4/3;
     overflow:hidden;
     background:#111;
   }
   .slider-frame img{
     width:100%; height:100%;
     object-fit: cover;
-    object-position: center 30%;
+    object-position: center;
     display:block;
   }
   .slider-arrow{
@@ -332,6 +332,34 @@
     color: #cfc7b6;
     margin-top: 3px;
   }
+  .stack-note{
+    text-align:center;
+    max-width: 720px;
+    margin: -20px auto 26px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #cfc7b6;
+  }
+  .stack-note b{ color: var(--gold); font-weight:600; }
+  .stack-badges{
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin: 0 0 34px;
+    flex-wrap:wrap;
+  }
+  .stack-badge{
+    font-family:'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight:600;
+    background: var(--coral);
+    color: var(--ink);
+    padding: 6px 16px;
+    border-radius: 2px;
+  }
+  .stack-badge.alt{ background: var(--teal); }
 
   /* ===== PORTFOLIO SECTION ===== */
   .portfolio{
@@ -437,7 +465,7 @@
     <h1 class="display hero-title">DREADLESS</h1>
     <div class="ribbon-row">
       <span class="dots">· · · ·</span>
-      <span class="ribbon">Systems &amp; DevOps Engineer</span>
+      <span class="ribbon">Software &amp; Infrastructure Engineer</span>
       <span class="dots">· · · ·</span>
     </div>
   </div>
@@ -449,7 +477,7 @@
     <div class="slider-caption">EL. PSY. KONGROO.</div>
   </div>
 
-  <p class="hero-quote">"Hi, I'm DreadLess.<br>Linux systems, Proxmox clusters, and infrastructure automation — welcome."</p>
+  <p class="hero-quote">Go &amp; Python &bull; Docker &amp; Proxmox &bull; Offensive Sec &amp; Audit.<br>Building scalable, secure systems from code to cloud.</p>
 </header>
 
 <!-- ===== ABOUT ===== -->
@@ -458,7 +486,7 @@
     <div class="section-heading">
       <h2 class="display">About Me</h2>
       <div class="rule"></div>
-      <div class="sub">Systems &amp; DevOps Engineer — working from home</div>
+      <div class="sub">Software &amp; Infrastructure Engineer — working from home</div>
     </div>
 
     <div class="about-grid">
@@ -510,6 +538,13 @@
       <div class="sub">What I know and what I'm learning</div>
     </div>
 
+    <p class="stack-note">Before this — started coding with <b>Java</b> (CRUD apps, JWT auth, WEB clones) at <b>Odysseus64</b>, then moved into pentesting before landing in DevOps.</p>
+
+    <div class="stack-badges">
+      <span class="stack-badge">TryHackMe</span>
+      <span class="stack-badge alt">HackTheBox</span>
+    </div>
+
     <div class="stack-grid">
       <div class="stack-panel core">
         <h3 class="stack-title">Core Skills</h3>
@@ -521,7 +556,7 @@
           <dt>Web &amp; Infrastructure</dt><dd>Nginx, Reverse Proxies, Cloudflare, TLS/SSL, DNS/DHCP</dd>
           <dt>Backend Development</dt><dd>Database Design &amp; Management</dd>
           <dt>Databases</dt><dd>PostgreSQL, MySQL</dd>
-          <dt>Security</dt><dd>OWASP, MITRE ATT&amp;CK, Security Auditing, Log Analysis, Vulnerability Scanning, Linux Hardening, Network Troubleshooting Tools (nmap, wireshark, tcpdump)</dd>
+          <dt>Security</dt><dd>OWASP, MITRE ATT&amp;CK, Security Auditing, Log Analysis, Vulnerability Scanning, Linux Hardening, Network Troubleshooting Tools (nmap, wireshark, tcpdump), BurpSuite</dd>
         </dl>
       </div>
 
