@@ -62,9 +62,9 @@
     max-width: 1080px;
     margin: 0 auto;
     padding: 26px 24px 10px;
-    display:flex;
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items:center;
-    justify-content:space-between;
     position: relative;
     z-index: 2;
   }
@@ -78,6 +78,8 @@
     text-transform: uppercase;
     color: var(--cream);
   }
+  .nav-left{ justify-content:flex-start; }
+  .nav-right{ justify-content:flex-end; }
   .nav-left a:hover, .nav-right a:hover{ color: var(--gold); }
 
   .logo-badge{
@@ -435,7 +437,7 @@
 
   @media (max-width: 860px){
     .about-grid, .portfolio-grid{ grid-template-columns: repeat(2,1fr); }
-    .nav-wrap{ flex-direction:column; gap: 16px; }
+    .nav-wrap{ display:flex; flex-direction:column; align-items:center; gap: 16px; }
     .nav-left, .nav-right{ gap: 18px; font-size: 11px; flex-wrap:wrap; justify-content:center; }
     h1.hero-title{ font-size: 60px; }
     .section-heading h2{ font-size: 42px; }
