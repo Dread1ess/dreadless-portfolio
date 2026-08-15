@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DreadLess — DevSecOps &amp; Security-minded Engineer</title>
+<title>Steady — Pentester &amp; Security-minded Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -203,6 +203,15 @@
     z-index:2;
     padding: 0 24px;
   }
+  .hero-greeting{
+    font-family:'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero .stack-badges{ margin: 36px auto 0; }
 
   /* ===== ABOUT SECTION ===== */
   .about{
@@ -458,18 +467,19 @@
       <a href="#stack">Tech Stack</a>
       <a href="#portfolio">Portfolio</a>
     </div>
-    <div class="logo-badge"><span>DL</span></div>
+    <div class="logo-badge"><span>S</span></div>
     <div class="nav-right">
-      <a href="https://github.com/Dread1ess" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/steady41" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:factoress@proton.me">Contact Me</a>
     </div>
   </div>
 
   <div class="hero-title-wrap">
-    <h1 class="display hero-title">DREADLESS</h1>
+    <p class="hero-greeting">👋 Hey, I'm Steady</p>
+    <h1 class="display hero-title">EL. PSY. KONGROO.</h1>
     <div class="ribbon-row">
       <span class="dots">· · · ·</span>
-      <span class="ribbon">DevSecOps &amp; Security-minded Engineer</span>
+      <span class="ribbon">Pentester &amp; Security-minded Engineer</span>
       <span class="dots">· · · ·</span>
     </div>
   </div>
@@ -481,7 +491,17 @@
     <div class="slider-caption">EL. PSY. KONGROO.</div>
   </div>
 
-  <p class="hero-quote">I automate infrastructure by day, break into it (ethically) by hobby,<br>and build random side projects because I genuinely enjoy the process.</p>
+  <div class="stack-badges">
+    <span class="stack-badge">TryHackMe</span>
+    <span class="stack-badge alt">HackTheBox</span>
+    <span class="stack-badge">Python Shell</span>
+    <span class="stack-badge alt">Kali Linux</span>
+    <span class="stack-badge">BurpSuite</span>
+    <span class="stack-badge alt">Metasploit</span>
+    <span class="stack-badge">Nmap</span>
+  </div>
+
+  <p class="hero-quote">I break into infrastructure (ethically) and audit it, bringing an offensive mindset to every system I touch. Security isn't a checkbox for me, it's how I think.</p>
 </header>
 
 <!-- ===== ABOUT ===== -->
@@ -490,7 +510,7 @@
     <div class="section-heading">
       <h2 class="display">About Me</h2>
       <div class="rule"></div>
-      <div class="sub">DevSecOps &amp; Security-minded Engineer — working from home</div>
+      <div class="sub">Pentester &amp; Security-minded Engineer — working from home</div>
     </div>
 
     <div class="about-grid">
@@ -498,36 +518,36 @@
         <div class="icon-circle">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="6.5" cy="6" r="0.6" fill="#e9e2d0"/><circle cx="6.5" cy="12" r="0.6" fill="#e9e2d0"/><circle cx="6.5" cy="18" r="0.6" fill="#e9e2d0"/></svg>
         </div>
-        <h3>Servers</h3>
-        <div class="tag">What I Run</div>
-        <p>Debian and Ubuntu Server underpin everything I build. On top of that sits <b>Proxmox VE</b> — HA clusters, ZFS pools, PBS backups — and Fedora on the workstation. Bare metal or VM, the goal is the same: predictable, reproducible infrastructure that doesn't page me at 3am.</p>
+        <h3>Offensive Security</h3>
+        <div class="tag">What I Break</div>
+        <p>Web app pentesting is my bread and butter, run against the <b>OWASP Top 10</b> and mapped through <b>MITRE ATT&amp;CK</b>. Every target gets a full vulnerability assessment before anything gets touched — scope first, always.</p>
       </div>
 
       <div class="about-card">
         <div class="icon-circle">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
         </div>
-        <h3>Containers</h3>
-        <div class="tag">What I Ship</div>
-        <p>Production-ready <b>Docker Compose</b> stacks for self-hosted services, LXC for lightweight isolation, KVM when full virtualization is called for. Every stack is built to be torn down and rebuilt from source control without a second thought.</p>
+        <h3>Recon &amp; Enumeration</h3>
+        <div class="tag">How I Map</div>
+        <p><b>nmap</b> with NSE scripting is my first stop, backed up by <b>Amass</b>, Nikto, and DNSenum for full surface mapping. Once the attack surface is known, <b>ffuf</b> and gobuster do the heavy lifting on directory and vhost enumeration.</p>
       </div>
 
       <div class="about-card">
         <div class="icon-circle">
           <svg viewBox="0 0 24 24"><path d="M4 17l4-10 4 10M6.5 13h3M13 17l3-8 3 8M14.5 14.5h3"/></svg>
         </div>
-        <h3>Automation</h3>
-        <div class="tag">What I Script</div>
-        <p>Bash and Python for the daily grind, <b>Ansible</b> for repeatable deployments, Rust and Go when performance matters. CI/CD pipelines turn "it works on my node" into deployments I can trust across the whole fleet.</p>
+        <h3>Web App Testing</h3>
+        <div class="tag">What I Attack</div>
+        <p><b>BurpSuite</b> is in my hands for Proxy, Repeater, and Intruder work, with <b>OWASP ZAP</b> as a second set of eyes. <b>SQLMap</b> automates the injection side so I can focus on the logic flaws that scanners miss.</p>
       </div>
 
       <div class="about-card">
         <div class="icon-circle">
           <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h3>Security</h3>
-        <div class="tag">What I Harden</div>
-        <p>Firewall rules, strict SSH policy, and custom monitoring hooks are non-negotiable. Grounded in <b>OWASP and MITRE ATT&amp;CK</b>, I audit before I trust — vulnerability scanning, log analysis, and Linux hardening on every node I touch.</p>
+        <h3>Security Auditing</h3>
+        <div class="tag">How I Harden</div>
+        <p>Log analysis, <b>Linux hardening</b>, and security configuration review turn findings into fixes. I close what I opened, so every engagement leaves the target stronger than I found it.</p>
       </div>
     </div>
   </div>
@@ -542,26 +562,23 @@
       <div class="sub">What I know and what I'm learning</div>
     </div>
 
-    <p class="stack-note">Before this — started coding with <b>Java</b> (CRUD apps, JWT auth, WEB clones) at <a href="https://github.com/Odysseus64" target="_blank" rel="noopener"><b>Odysseus64</b></a>, then moved into pentesting before landing in DevOps.</p>
-
-    <div class="stack-badges">
-      <a class="stack-badge" href="https://tryhackme.com/p/Dread1ess" target="_blank" rel="noopener">TryHackMe</a>
-      <a class="stack-badge alt" href="https://profile.hackthebox.com/profile/019c756a-9310-72cb-a3de-c7912019ca2a" target="_blank" rel="noopener">HackTheBox</a>
-      <span class="stack-badge">Python Shell</span>
-    </div>
+    <p class="stack-note">Before this — started coding with <b>Java</b> (CRUD apps, JWT auth, WEB clones) at <a href="https://github.com/Odysseus64" target="_blank" rel="noopener"><b>Odysseus64</b></a>, then moved into pentesting.</p>
 
     <div class="stack-grid">
       <div class="stack-panel core">
         <h3 class="stack-title">Core Skills</h3>
         <p class="stack-sub">Hands-on experience</p>
         <dl class="stack-list">
-          <dt>Operating Systems</dt><dd>Debian, Ubuntu Server, Fedora Workstation</dd>
-          <dt>Virtualization &amp; Containers</dt><dd>Docker, Docker Compose</dd>
+          <dt>Offensive Security</dt><dd>Web App Pentesting, OWASP Top 10, MITRE ATT&amp;CK, Vulnerability Scanning &amp; Assessment</dd>
+          <dt>Recon &amp; Enumeration</dt><dd>nmap (NSE scripting), Amass, Nikto, DNSenum, ffuf, gobuster</dd>
+          <dt>Web App Testing</dt><dd>BurpSuite (Proxy, Repeater, Intruder), OWASP ZAP, SQLMap</dd>
+          <dt>Exploitation</dt><dd>Metasploit Framework, Hydra</dd>
+          <dt>Reverse Engineering</dt><dd>Ghidra, IDA, radare2, APK decompilation/repackaging</dd>
+          <dt>Network Analysis</dt><dd>Wireshark, tcpdump</dd>
+          <dt>Password/Hash Attacks</dt><dd>John the Ripper, Hashcat</dd>
+          <dt>Security Auditing</dt><dd>Log Analysis, Linux Hardening, Security Configuration Review</dd>
+          <dt>Operating Systems</dt><dd>Debian, Ubuntu Server, Fedora Workstation, Kali Linux</dd>
           <dt>Automation &amp; Scripting</dt><dd>Bash, Python</dd>
-          <dt>Web &amp; Infrastructure</dt><dd>Nginx, Reverse Proxies, Cloudflare, TLS/SSL, DNS/DHCP</dd>
-          <dt>Backend Development</dt><dd>Database Design &amp; Management</dd>
-          <dt>Databases</dt><dd>PostgreSQL, MySQL</dd>
-          <dt>Security</dt><dd>OWASP, MITRE ATT&amp;CK, Security Auditing, Log Analysis, Vulnerability Scanning, Linux Hardening, Network Troubleshooting Tools (nmap, wireshark, tcpdump), BurpSuite</dd>
         </dl>
       </div>
 
@@ -589,11 +606,6 @@
       <h2 class="display">Projects</h2>
       <div class="rule"></div>
       <div class="sub">Infrastructure that stays up while I sleep</div>
-    </div>
-
-    <div class="filter-row">
-      <span class="filter-label">Filter by</span>
-      <a href="#">proxmox</a> · <a href="#">docker</a> · <a href="#">ansible</a> · <a href="#">security</a> · <a href="#">networking</a> · <a href="#">databases</a> · <a href="#">web-dev</a> · <a href="#">tools</a>
     </div>
 
     <div class="portfolio-grid">
@@ -634,7 +646,7 @@
 </section>
 
 <footer id="contact">
-  &copy; 2026 DreadLess — <a href="mailto:factoress@proton.me">factoress@proton.me</a> — <a href="https://github.com/Dread1ess" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/Dread1ess</a> — 18 followers · 31 following
+  &copy; 2026 Steady — <a href="mailto:factoress@proton.me">factoress@proton.me</a> — <a href="https://github.com/steady41" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/steady41</a>
 </footer>
 
 </body>
