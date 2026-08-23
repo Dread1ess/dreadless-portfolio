@@ -9,64 +9,72 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+
 <style>
+  /* ============ tokens ============ */
   :root{
+    --red: #c8442b;
+    --coral: #dd6a44;
     --teal: #2f8f8e;
     --teal-deep: #257574;
     --teal-dark: #1d5f5e;
     --cream: #eae2cf;
-    --paper: #f4efe1;
-    --coral: #dd6a44;
-    --coral-deep: #c95836;
-    --red: #cc3f27;
+    --paper: #f7f2e4;
+    --card: #fdf9ee;
+    --blush: #f4ded6;
     --ink: #2b2825;
-    --ink-soft: #4c463c;
+    --ink-soft: #574f43;
     --gold: #dcc98e;
     --gold-dark: #a8924f;
-    --white: #ffffff;
-    --shadow: 0 10px 24px rgba(43,40,37,.18);
+    --shadow: 0 10px 24px rgba(90,40,30,.14);
+    --rule-red: rgba(200,68,43,.38);
+    --rule-teal: rgba(47,143,142,.32);
   }
 
+  /* ============ base ============ */
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
 
   body{
     font-family:'Poppins', sans-serif;
-    color: var(--ink);
-    background: var(--cream);
+    color:var(--ink);
+    background:var(--blush);
   }
   a{ color:inherit; text-decoration:none; }
   ul{ list-style:none; }
   img{ max-width:100%; display:block; }
 
-  .display{ font-family:'Bebas Neue', sans-serif; letter-spacing:.02em; font-weight:400; }
-  .label{ font-family:'Oswald', sans-serif; letter-spacing:.14em; text-transform:uppercase; }
-  .type{ font-family:'Special Elite', monospace; }
+  .display{ font-family:'Bebas Neue', sans-serif; font-weight:400; letter-spacing:.02em; }
 
   .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
 
-  /* ===== paper grain overlay ===== */
+  /* paper grain */
   body::before{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:998;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* ===== top masthead strip ===== */
+  :focus-visible{ outline:3px solid var(--red); outline-offset:3px; }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .55s ease, transform .55s ease; }
+  .reveal.visible{ opacity:1; transform:none; }
+
+  /* ============ masthead ============ */
   .masthead{
-    background: var(--ink);
-    color: var(--gold);
+    background:var(--ink);
+    color:var(--gold);
     font-family:'Oswald', sans-serif;
     font-size:10.5px; letter-spacing:.32em; text-transform:uppercase;
     text-align:center; padding:7px 12px;
   }
 
-  /* ===== HERO ===== */
+  /* ============ hero ============ */
   .hero{
+    position:relative;
     background:
       radial-gradient(circle at 15% 20%, rgba(255,255,255,.07), transparent 42%),
       linear-gradient(180deg, var(--teal) 0%, var(--teal-dark) 100%);
-    position:relative;
-    padding-bottom:64px;
+    padding-bottom:60px;
     border-bottom:6px double rgba(234,226,207,.5);
   }
   .hero::after{
@@ -82,7 +90,7 @@
   }
   .nav-left,.nav-right{
     display:flex; gap:30px;
-    font-family:'Oswald',sans-serif; font-size:12.5px;
+    font-family:'Oswald', sans-serif; font-size:12.5px;
     letter-spacing:.16em; text-transform:uppercase; color:var(--cream);
   }
   .nav-right{ justify-content:flex-end; }
@@ -92,20 +100,19 @@
     width:64px; height:64px; border-radius:50%;
     background:repeating-conic-gradient(from 0deg, var(--ink) 0deg 8deg, #3d3a37 8deg 16deg);
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 4px 0 rgba(0,0,0,.25); flex-shrink:0;
+    box-shadow:0 4px 0 rgba(0,0,0,.25);
   }
   .logo-badge span{
     width:47px; height:47px; border-radius:50%;
     background:var(--ink); color:var(--gold);
     display:flex; align-items:center; justify-content:center;
-    font-family:'Bebas Neue',sans-serif; font-size:26px; padding-top:3px;
+    font-family:'Bebas Neue', sans-serif; font-size:26px; padding-top:3px;
   }
 
   .hero-title-wrap{ text-align:center; padding:10px 24px 0; }
   h1.hero-title{
     font-size:clamp(64px, 11vw, 118px);
-    color:var(--cream);
-    line-height:.92;
+    color:var(--cream); line-height:.92;
     text-shadow:0 4px 0 rgba(0,0,0,.15);
   }
   h1.hero-title em{ font-style:normal; color:var(--gold); }
@@ -114,30 +121,28 @@
   .dots{ letter-spacing:8px; color:var(--cream); opacity:.8; font-size:12px; }
   .ribbon{
     background:var(--gold); color:#4a3d18;
-    font-family:'Oswald',sans-serif; font-weight:600; font-size:12px;
+    font-family:'Oswald', sans-serif; font-weight:600; font-size:12px;
     letter-spacing:.18em; text-transform:uppercase; padding:9px 26px;
     clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0% 50%);
   }
 
-  /* stamp */
   .stamp{
     position:absolute; top:120px; right:max(24px, calc((100% - 1080px)/2));
     transform:rotate(11deg);
     border:3px double var(--red);
-    color:var(--red); background:rgba(244,239,225,.08);
-    font-family:'Special Elite',monospace;
+    color:#ffd9cd; background:rgba(200,68,43,.18);
+    font-family:'Special Elite', monospace;
     font-size:13px; line-height:1.35; letter-spacing:.06em;
     padding:10px 16px; border-radius:4px; text-align:center;
-    opacity:.9; z-index:3; user-select:none;
+    z-index:3; user-select:none;
   }
   .stamp b{ display:block; font-size:15px; letter-spacing:.12em; }
 
-  /* photo plate */
   .plate{
     max-width:640px; margin:38px auto 0;
-    background:var(--white); padding:12px 12px 0;
+    background:var(--card); padding:12px 12px 0;
     box-shadow:var(--shadow);
-    border:1px solid rgba(43,40,37,.12);
+    border:1px solid rgba(90,40,30,.15);
     transform:rotate(-.6deg);
   }
   .plate-frame{ border:1px solid rgba(43,40,37,.25); outline:1px dashed rgba(43,40,37,.3); outline-offset:-7px; }
@@ -145,59 +150,57 @@
   .plate-caption{
     display:flex; justify-content:space-between; align-items:center; gap:12px;
     padding:11px 4px 12px;
-    font-family:'Special Elite',monospace; font-size:12.5px; color:#6b6355;
+    font-family:'Special Elite', monospace; font-size:12.5px; color:#6b6355;
   }
   .plate-caption b{ color:var(--red); font-weight:400; letter-spacing:.08em; }
 
   .stack-badges{
-    display:flex; justify-content:center; gap:10px; margin:34px auto 0; flex-wrap:wrap; max-width:760px;
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+    max-width:760px; margin:34px auto 0;
   }
   .stack-badge{
-    font-family:'Oswald',sans-serif; font-size:11px; font-weight:600;
+    font-family:'Oswald', sans-serif; font-size:11px; font-weight:600;
     letter-spacing:.16em; text-transform:uppercase;
     background:var(--coral); color:var(--ink);
     padding:6px 16px; border-radius:2px;
     box-shadow:0 2px 0 rgba(0,0,0,.18);
-    transition:transform .15s;
+    transition:transform .15s ease;
   }
   .stack-badge:hover{ transform:translateY(-2px); }
-  .stack-badge.alt{ background:var(--teal-deep); color:var(--cream); }
+  .stack-badge.alt{ background:var(--cream); color:var(--teal-dark); }
 
   .hero-quote{
     text-align:center; max-width:720px; margin:34px auto 0;
     color:var(--cream); font-weight:500; font-size:17px; line-height:1.65;
   }
 
-  /* ticket divider */
+  /* scalloped divider into next section (color = section below) */
   .divider{
-    height:26px;
-    background-image:radial-gradient(circle at 8px 0px, var(--cream) 8px, transparent 8.5px);
-    background-size:26px 26px; background-position:center top; background-repeat:repeat-x;
+    height:24px; margin-top:-1px;
+    background-image:radial-gradient(circle at 8px 0, var(--paper) 8px, transparent 8.5px);
+    background-size:26px 24px; background-repeat:repeat-x; background-position:center top;
   }
 
-  /* ===== SECTIONS ===== */
+  /* ============ section headings ============ */
   section{ padding:76px 0 86px; }
   .section-heading{ text-align:center; margin-bottom:52px; }
   .ornament{ color:var(--gold-dark); letter-spacing:.6em; font-size:13px; margin-bottom:10px; }
   .section-heading h2{ font-size:clamp(44px, 7vw, 62px); line-height:1; }
   .section-heading .rule{
-    width:70px; margin:10px auto 12px; border-top:3px double currentColor; opacity:.55;
+    width:70px; margin:10px auto 12px;
+    border-top:3px double currentColor; opacity:.55;
   }
   .section-heading .sub{
-    font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.22em;
+    font-family:'Oswald', sans-serif; font-size:12px; letter-spacing:.22em;
     text-transform:uppercase; opacity:.75;
   }
 
-  /* reveal animation */
-  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .55s ease, transform .55s ease; }
-  .reveal.visible{ opacity:1; transform:none; }
-
-  /* ===== ABOUT ===== */
+  /* ============ about ============ */
   .about{ background:var(--paper); }
   .about-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
   .about-card{
-    background:var(--white);
-    border:1px solid rgba(43,40,37,.14);
+    background:var(--card);
+    border:1px solid rgba(90,40,30,.14);
     box-shadow:var(--shadow);
     padding:26px 22px 28px; text-align:center;
     transition:transform .2s ease;
@@ -210,131 +213,119 @@
     width:72px; height:72px; border-radius:50%; margin:0 auto 16px;
     background:var(--red);
     display:flex; align-items:center; justify-content:center;
-    box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 5px var(--red), 0 4px 0 rgba(0,0,0,.14);
+    box-shadow:inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--red), 0 4px 0 rgba(0,0,0,.12);
   }
-  .icon-circle svg{ width:32px; height:32px; fill:none; stroke:var(--paper); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .icon-circle svg{
+    width:32px; height:32px; fill:none;
+    stroke:var(--card); stroke-width:1.8;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
 
   .about-card h3{
-    font-family:'Oswald',sans-serif; font-weight:700; font-size:17px;
+    font-family:'Oswald', sans-serif; font-weight:700; font-size:17px;
     letter-spacing:.08em; text-transform:uppercase;
   }
   .about-card .tag{
-    font-family:'Special Elite',monospace; font-size:11px; color:#857c6a;
+    font-family:'Special Elite', monospace; font-size:11px; color:#8a8071;
     margin:5px 0 14px; letter-spacing:.04em;
   }
   .about-card p{ font-size:12.5px; line-height:1.75; color:var(--ink-soft); text-align:left; }
   .about-card p b{ color:var(--red); font-weight:600; }
 
-  /* ===== TECH STACK ===== */
-  .techstack{
-    background:
-      radial-gradient(rgba(234,226,207,.05) 1px, transparent 1px) 0 0/4px 4px,
-      var(--ink);
-    color:var(--cream);
-  }
-  .techstack .ornament{ color:var(--gold); }
-  .techstack .section-heading h2{ color:var(--cream); }
-  .techstack .section-heading .sub{ color:rgba(234,226,207,.75); }
+  /* ============ stack — vintage index cards ============ */
+  .stack{ border-top:6px double rgba(90,40,30,.28); }
 
   .file-note{
-    max-width:720px; margin:-16px auto 36px;
-    background:var(--paper); color:var(--ink-soft);
-    font-family:'Special Elite',monospace; font-size:13px; line-height:1.7;
-    padding:16px 20px; border:1px solid rgba(43,40,37,.2);
+    max-width:720px; margin:-16px auto 44px;
+    background:var(--card); color:var(--ink-soft);
+    font-family:'Special Elite', monospace; font-size:13px; line-height:1.7;
+    padding:16px 20px; border:1px solid rgba(90,40,30,.2);
     box-shadow:var(--shadow); transform:rotate(-.5deg);
   }
   .file-note b{ color:var(--teal-dark); }
-  .file-note a{ color:var(--coral-deep); border-bottom:1px dashed var(--coral-deep); }
-  .file-note a:hover{ color:var(--red); }
+  .file-note a{ color:var(--red); border-bottom:1px dashed var(--red); }
+  .file-note a:hover{ color:var(--coral); }
 
-  .stack-grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; }
-  .stack-panel{
-    background:#332f2b;
-    padding:30px 30px 24px;
-    box-shadow:var(--shadow);
+  .stack-grid{ display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start; }
+
+  .file-card{
     position:relative;
+    background:var(--card);
+    border:1px solid rgba(90,40,30,.16);
+    box-shadow:var(--shadow);
+    padding:36px 30px 30px;
+    transition:transform .2s ease;
   }
-  .stack-panel::before,
-  .stack-panel::after{
-    content:"FILE Nº 01"; position:absolute; top:-12px;
-    background:var(--gold); color:#4a3d18;
-    font-family:'Special Elite',monospace; font-size:11px; letter-spacing:.1em;
-    padding:4px 14px; box-shadow:0 2px 0 rgba(0,0,0,.25);
-  }
-  .stack-panel.core::before{ left:22px; transform:rotate(-2deg); }
-  .stack-panel.learning{ margin-top:26px; }
-  .stack-panel.learning::before{ content:"FILE Nº 02"; left:22px; transform:rotate(2deg); }
-  .stack-panel.learning::after{ display:none; }
-  .stack-panel.core::after{ right:22px; transform:rotate(3deg); content:"✓"; font-size:14px; padding:4px 10px; }
-  .stack-panel.learning{ border-top:5px solid var(--teal); }
-  .stack-panel.core{ border-top:5px solid var(--coral); }
+  .file-card.core{ transform:rotate(-.6deg); }
+  .file-card.learning{ transform:rotate(.5deg); margin-top:22px; }
+  .file-card:hover{ transform:rotate(0) translateY(-4px); }
 
-  .stack-title{
-    font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:.04em;
+  /* tape strips */
+  .tape{
+    position:absolute; width:110px; height:26px;
+    background:rgba(220,201,142,.45);
+    box-shadow:0 1px 2px rgba(90,40,30,.12);
   }
-  .stack-sub{
-    font-family:'Oswald',sans-serif; font-size:10.5px; letter-spacing:.2em;
-    text-transform:uppercase; color:rgba(234,226,207,.6); margin:2px 0 20px;
+  .tape.tl{ top:-13px; left:26px; transform:rotate(-5deg); }
+  .tape.tr{ top:-13px; right:26px; transform:rotate(4deg); }
+
+  .file-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    padding-bottom:14px; margin-bottom:18px;
+    border-bottom:2px solid rgba(90,40,30,.18);
   }
-  .stack-list{ display:grid; grid-template-columns:1fr; gap:13px; }
-  .stack-list dt{
-    font-family:'Oswald',sans-serif; font-weight:600; font-size:12px;
-    letter-spacing:.1em; text-transform:uppercase; color:var(--coral);
+  .file-head h3{ font-size:30px; line-height:.95; letter-spacing:.04em; }
+  .file-sub{
+    font-family:'Oswald', sans-serif; font-size:10.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:#8a8071; margin-top:6px;
+  }
+  .stamp-badge{
+    font-family:'Special Elite', monospace; font-size:13px; letter-spacing:.08em;
+    padding:6px 12px; border-radius:4px; white-space:nowrap;
+    transform:rotate(6deg); user-select:none; margin-top:4px;
+  }
+  .core .stamp-badge{ color:var(--red); border:3px double var(--red); }
+  .learning .stamp-badge{ color:var(--teal-deep); border:3px double var(--teal-deep); transform:rotate(-5deg); }
+
+  /* ruled writing area with margin line */
+  .file-list{
+    background:
+      linear-gradient(90deg, transparent 54px, var(--rule-red) 54px 56px, transparent 56px),
+      repeating-linear-gradient(transparent 0 27px, var(--rule-teal) 27px 28px);
+    padding:6px 4px 10px 66px;
+  }
+  .learning .file-list{
+    background:
+      linear-gradient(90deg, transparent 54px, var(--rule-teal) 54px 56px, transparent 56px),
+      repeating-linear-gradient(transparent 0 27px, var(--rule-red) 27px 28px);
+  }
+
+  .skill-group{ padding:7px 0 13px; }
+  .skill-group dt{
+    font-family:'Oswald', sans-serif; font-weight:600; font-size:12px;
+    letter-spacing:.1em; text-transform:uppercase;
     display:flex; align-items:baseline; gap:8px;
   }
-  .stack-list dt::after{ content:""; flex:1; border-bottom:1px dotted rgba(234,226,207,.3); }
-  .stack-panel.learning .stack-list dt{ color:#7fd0cf; }
-  .stack-list dd{ font-size:12.5px; line-height:1.7; color:#cfc7b6; margin-top:3px; }
-
-  /* ===== PROJECTS ===== */
-  .portfolio{ background:linear-gradient(180deg, var(--coral) 0%, var(--coral-deep) 100%); }
-  .portfolio .ornament{ color:#5c2413; }
-  .portfolio .section-heading h2{ color:var(--ink); }
-  .portfolio .section-heading .rule{ border-top-color:rgba(43,40,37,.45); }
-  .portfolio .section-heading .sub{ color:rgba(43,40,37,.75); }
-
-  .proj-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-  .tile{
-    position:relative; aspect-ratio:1/1; overflow:hidden;
-    display:flex; align-items:center; justify-content:center;
-    border:2px solid rgba(43,40,37,.35);
-    box-shadow:inset 0 0 0 3px rgba(234,226,207,.25);
-  }
-  .tile svg{ width:46px; height:46px; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s ease; }
-  .tile:hover svg{ transform:scale(1.15) rotate(-4deg); }
-  .tile-label{
-    position:absolute; bottom:0; left:0; right:0;
-    background:rgba(29,27,24,.82); color:var(--cream);
-    font-family:'Oswald',sans-serif; font-size:10.5px; font-weight:500;
-    letter-spacing:.1em; text-transform:uppercase; text-align:center;
-    padding:6px 8px;
-  }
-  .tile.t1{ background:#c9a769; } .tile.t1 svg{ stroke:#2b2825; }
-  .tile.t2{ background:#5ba831; } .tile.t2 svg{ stroke:#fff; }
-  .tile.t3{ background:#3c3c3c; } .tile.t3 svg{ stroke:#dcc98e; }
-  .tile.t4{ background:#c8391f; } .tile.t4 svg{ stroke:#fff; }
-  .tile.t5{ background:#e0a415; } .tile.t5 svg{ stroke:#2b2825; }
-  .tile.t6{ background:#e2472b; } .tile.t6 svg{ stroke:#fff; }
-  .tile.t7{ background:#4a6f8a; } .tile.t7 svg{ stroke:#fff; }
-  .tile.t8{ background:#232323; } .tile.t8 svg{ stroke:#7fd0cf; }
-  .tile .big-word{
-    font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:.06em; color:var(--cream);
-    text-shadow:0 2px 0 rgba(0,0,0,.3);
+  .core .skill-group dt{ color:var(--red); }
+  .learning .skill-group dt{ color:var(--teal-deep); }
+  .skill-group dt::after{ content:""; flex:1; border-bottom:1px dotted rgba(90,40,30,.35); }
+  .skill-group dd{
+    font-size:12.5px; line-height:1.7; color:var(--ink-soft); margin-top:2px;
   }
 
-  /* ===== CONTACT / FOOTER ===== */
+  /* ============ contact / footer ============ */
   .contact{
-    background:var(--paper); text-align:center; padding:80px 24px;
-    border-top:6px double rgba(43,40,37,.35);
+    background:var(--paper); text-align:center;
+    padding:80px 24px; border-top:6px double rgba(90,40,30,.28);
   }
-  .contact h2{ font-size:clamp(40px, 6vw, 56px); }
   .contact p{ max-width:520px; margin:14px auto 30px; color:var(--ink-soft); font-size:15px; }
   .btn-row{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
   .btn{
-    font-family:'Oswald',sans-serif; font-size:13px; font-weight:600;
+    font-family:'Oswald', sans-serif; font-size:13px; font-weight:600;
     letter-spacing:.16em; text-transform:uppercase;
-    padding:13px 30px; transition:transform .15s, box-shadow .15s;
+    padding:13px 30px;
     box-shadow:0 4px 0 rgba(0,0,0,.22);
+    transition:transform .15s ease;
   }
   .btn:hover{ transform:translateY(-3px); }
   .btn-red{ background:var(--red); color:var(--paper); }
@@ -343,26 +334,31 @@
   footer{
     background:var(--ink); color:#cfc7b6;
     text-align:center; padding:24px;
-    font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    font-family:'Oswald', sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
   }
-  footer .psy{ display:block; margin-top:8px; color:var(--gold); letter-spacing:.3em; font-family:'Special Elite',monospace; text-transform:none; }
+  footer .psy{
+    display:block; margin-top:8px; color:var(--gold);
+    letter-spacing:.3em; font-family:'Special Elite', monospace; text-transform:none;
+  }
   footer a{ border-bottom:1px dotted #cfc7b6; }
   footer a:hover{ color:var(--gold); }
 
-  :focus-visible{ outline:3px solid var(--red); outline-offset:3px; }
-
-  /* ===== RESPONSIVE ===== */
+  /* ============ responsive ============ */
   @media (max-width:900px){
+    section{ padding:64px 0 72px; }
     .about-grid{ grid-template-columns:repeat(2,1fr); }
-    .proj-grid{ grid-template-columns:repeat(2,1fr); }
-    .stack-grid{ grid-template-columns:1fr; }
-    .stack-panel.learning{ margin-top:34px; }
+    .stack-grid{ grid-template-columns:1fr; gap:44px; }
+    .file-card.learning{ margin-top:0; }
     .stamp{ display:none; }
   }
   @media (max-width:640px){
     .nav-wrap{ display:flex; flex-direction:column; gap:14px; }
     .nav-left,.nav-right{ justify-content:center; gap:18px; font-size:11px; flex-wrap:wrap; }
-    section{ padding:60px 0 66px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .plate-caption{ flex-direction:column; gap:4px; text-align:center; }
+    .file-card{ padding:32px 20px 26px; }
+    .file-list{ padding-left:58px; }
+    .file-head{ flex-direction:column; gap:10px; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -403,7 +399,7 @@
 
   <figure class="plate">
     <div class="plate-frame">
-      <img src="img/ibm5100.jpg" alt="IBM 5100 Portable Computer">
+      <img src="img/ibm5100.jpg" alt="IBM 5100 Portable Computer" loading="lazy">
     </div>
     <figcaption class="plate-caption">
       <span>FIG. 01 — IBM 5100 PORTABLE COMPUTER</span>
@@ -477,7 +473,7 @@
 </section>
 
 <!-- ===== TECH STACK ===== -->
-<section class="techstack" id="stack">
+<section class="stack" id="stack">
   <div class="wrap">
     <div class="section-heading reveal">
       <div class="ornament">✦ ✦ ✦</div>
@@ -490,36 +486,103 @@
       <a href="https://github.com/Odysseus64" target="_blank" rel="noopener">Odysseus64</a>, then moved into pentesting.</p>
 
     <div class="stack-grid">
-      <div class="stack-panel core reveal">
-        <h3 class="stack-title display">Core Skills</h3>
-        <p class="stack-sub">Hands-on experience</p>
-        <dl class="stack-list">
-          <dt>Offensive Security</dt><dd>Web App Pentesting, OWASP Top 10, MITRE ATT&amp;CK, Vulnerability Scanning &amp; Assessment</dd>
-          <dt>Recon &amp; Enumeration</dt><dd>nmap (NSE scripting), Amass, Nikto, DNSenum, ffuf, gobuster</dd>
-          <dt>Web App Testing</dt><dd>BurpSuite (Proxy, Repeater, Intruder), OWASP ZAP, SQLMap</dd>
-          <dt>Exploitation</dt><dd>Metasploit Framework, Hydra</dd>
-          <dt>Reverse Engineering</dt><dd>Ghidra, IDA, radare2, APK decompilation/repackaging</dd>
-          <dt>Network Analysis</dt><dd>Wireshark, tcpdump</dd>
-          <dt>Password/Hash Attacks</dt><dd>John the Ripper, Hashcat</dd>
-          <dt>Security Auditing</dt><dd>Log Analysis, Linux Hardening, Security Configuration Review</dd>
-          <dt>Operating Systems</dt><dd>Debian, Ubuntu Server, Fedora Workstation, Kali Linux</dd>
-          <dt>Automation &amp; Scripting</dt><dd>Bash, Python</dd>
-        </dl>
-      </div>
 
-      <div class="stack-panel learning reveal">
-        <h3 class="stack-title display">Learning / Basic Level</h3>
-        <p class="stack-sub">Currently growing</p>
-        <dl class="stack-list">
-          <dt>Frontend Development</dt><dd>JS basics</dd>
-          <dt>Virtualization</dt><dd>Proxmox VE (HA, ZFS, PBS), KVM, LXC</dd>
-          <dt>Cloud</dt><dd>AWS, Azure</dd>
-          <dt>Automation</dt><dd>Ansible, CI/CD</dd>
-          <dt>Languages</dt><dd>Rust, Go</dd>
-          <dt>Storage &amp; Networking</dt><dd>ZFS Storage Pools, VLANs, Linux Bridging</dd>
-          <dt>Databases</dt><dd>Redis</dd>
+      <article class="file-card core reveal" aria-label="Core skills">
+        <span class="tape tl" aria-hidden="true"></span>
+        <span class="tape tr" aria-hidden="true"></span>
+        <header class="file-head">
+          <div>
+            <h3 class="display">Core Skills</h3>
+            <p class="file-sub">Hands-on experience</p>
+          </div>
+          <span class="stamp-badge">CORE ✓</span>
+        </header>
+        <dl class="file-list">
+          <div class="skill-group">
+            <dt>Offensive Security</dt>
+            <dd>Web App Pentesting, OWASP Top 10, MITRE ATT&amp;CK, Vulnerability Scanning &amp; Assessment</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Recon &amp; Enumeration</dt>
+            <dd>nmap (NSE scripting), Amass, Nikto, DNSenum, ffuf, gobuster</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Web App Testing</dt>
+            <dd>BurpSuite (Proxy, Repeater, Intruder), OWASP ZAP, SQLMap</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Exploitation</dt>
+            <dd>Metasploit Framework, Hydra</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Reverse Engineering</dt>
+            <dd>Ghidra, IDA, radare2, APK decompilation/repackaging</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Network Analysis</dt>
+            <dd>Wireshark, tcpdump</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Password / Hash Attacks</dt>
+            <dd>John the Ripper, Hashcat</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Security Auditing</dt>
+            <dd>Log Analysis, Linux Hardening, Security Configuration Review</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Operating Systems</dt>
+            <dd>Debian, Ubuntu Server, Fedora Workstation, Kali Linux</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Automation &amp; Scripting</dt>
+            <dd>Bash, Python</dd>
+          </div>
         </dl>
-      </div>
+      </article>
+
+      <article class="file-card learning reveal" aria-label="Learning skills">
+        <span class="tape tl" aria-hidden="true"></span>
+        <span class="tape tr" aria-hidden="true"></span>
+        <header class="file-head">
+          <div>
+            <h3 class="display">Learning / Basic Level</h3>
+            <p class="file-sub">Currently growing</p>
+          </div>
+          <span class="stamp-badge">WIP…</span>
+        </header>
+        <dl class="file-list">
+          <div class="skill-group">
+            <dt>Frontend Development</dt>
+            <dd>JS basics</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Virtualization</dt>
+            <dd>Proxmox VE (HA, ZFS, PBS), KVM, LXC</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Cloud</dt>
+            <dd>AWS, Azure</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Automation</dt>
+            <dd>Ansible, CI/CD</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Languages</dt>
+            <dd>Rust, Go</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Storage &amp; Networking</dt>
+            <dd>ZFS Storage Pools, VLANs, Linux Bridging</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Databases</dt>
+            <dd>Redis</dd>
+          </div>
+        </dl>
+      </article>
+
     </div>
   </div>
 </section>
@@ -538,7 +601,7 @@
   </div>
 </section>
 
-<footer id="footer">
+<footer>
   &copy; 2026 Steady — <a href="mailto:factoress@proton.me">factoress@proton.me</a> — <a href="https://github.com/steady41" target="_blank" rel="noopener">github.com/steady41</a>
   <span class="psy">EL. PSY. KONGROO.</span>
 </footer>
@@ -546,12 +609,20 @@
 <script>
 (function(){
   "use strict";
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("visible"); });
+    return;
+  }
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        io.unobserve(e.target);
+      }
     });
-  }, {threshold:.12});
-  document.querySelectorAll(".reveal").forEach(function(el, i){
+  }, { threshold: .12 });
+  els.forEach(function(el, i){
     el.style.transitionDelay = ((i % 4) * 80) + "ms";
     io.observe(el);
   });
